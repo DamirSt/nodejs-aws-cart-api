@@ -35,7 +35,7 @@ export type PutCartPayload = {
 };
 export type CreateOrderPayload = {
   userId: string;
-  cartId: string;
+  cartId: string | number;
   items: Array<{ productId: string; count: number }>;
   address: Address;
   total: number;
