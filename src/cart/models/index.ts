@@ -1,6 +1,6 @@
 export enum CartStatuses {
   OPEN = 'OPEN',
-  STATUS = 'STATUS',
+  ORDERED = 'ORDERED',
 }
 
 export type Product = {
@@ -15,8 +15,13 @@ export type CartItem = {
   count: number;
 };
 
+export type CartItemWithTimestamps = CartItem & {
+  created_at: number;
+  updated_at: number;
+};
+
 export type Cart = {
-  id: string;
+  id: number;
   user_id: string;
   created_at: number;
   updated_at: number;

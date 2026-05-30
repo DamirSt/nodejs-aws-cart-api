@@ -3,6 +3,7 @@ import {
   Get,
   Request,
   Post,
+  Inject,
   UseGuards,
   HttpStatus,
   Body,
@@ -19,7 +20,7 @@ import { AppRequest } from './shared';
 
 @Controller()
 export class AppController {
-  constructor(private authService: AuthService) {}
+  constructor(@Inject(AuthService) private authService: AuthService) {}
 
   @Get(['', 'ping'])
   healthCheck() {
